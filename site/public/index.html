@@ -13,6 +13,7 @@
   <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/anuphan-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/prompts.css">
 </head>
 
 <body>
@@ -21,6 +22,7 @@
     <nav class="top-nav" aria-label="Primary navigation">
       <a class="wipe-link" href="#playground">Playground</a>
       <a class="wipe-link" href="#presets">Presets</a>
+      <a class="wipe-link" href="#PROMPTS">Prompts</a>
       <a class="wipe-link" href="#scene-footer">Footer</a>
       <a class="wipe-link" href="https://github.com/bom-sudo/swarm-web" target="_blank"
         rel="noopener noreferrer">GitHub</a>
@@ -160,6 +162,114 @@
         </div>
       </div>
     </section>
+
+    <section class="prompts-section" id="PROMPTS" aria-labelledby="prompts-title">
+      <div class="prompts-wrap">
+        <div class="presets-intro">
+          <h2 id="prompts-title">Prompts</h2>
+          <p>
+            ไม่ต้องเขียนโค้ดเอง คัดลอกคำสั่งไปวางใน AI ที่เขียนโค้ดได้ (Claude Code, Cursor, GitHub Copilot, Codex)
+            แล้ว AI จะดึง swarm-web จาก GitHub มาติดตั้งให้ทั้งหมด
+          </p>
+        </div>
+
+        <ol class="prompt-steps">
+          <li><span>1</span>เปิดโฟลเดอร์โปรเจกต์ใน AI</li>
+          <li><span>2</span>เลือกแบบ แล้วกด Copy</li>
+          <li><span>3</span>วางคำสั่ง แล้วรอ AI ทำให้</li>
+        </ol>
+
+        <div class="prompt-options">
+          <div class="prompt-option-group">
+            <span class="control-label">ปรับแต่ง (เลือกได้หลายอย่าง)</span>
+            <div class="pill-row" role="group" aria-label="Prompt wishes">
+              <button type="button" class="pill" data-wish="เป็นพื้นหลังเต็มหน้า" aria-pressed="false">พื้นหลังเต็มหน้า</button>
+              <button type="button" class="pill" data-wish="แบบสามเหลี่ยม" aria-pressed="false">สามเหลี่ยม</button>
+              <button type="button" class="pill" data-wish="ไม่มีเส้นเชื่อม" aria-pressed="false">ไม่มีเส้นเชื่อม</button>
+              <button type="button" class="pill" data-wish="ให้วิ่งเข้าหาเมาส์" aria-pressed="false">วิ่งเข้าหาเมาส์</button>
+              <button type="button" class="pill" data-wish="เคลื่อนช้าๆ" aria-pressed="false">ช้าๆ</button>
+              <button type="button" class="pill" data-wish="ให้จางลงหน่อย ไม่รบกวนตัวหนังสือ" aria-pressed="false">จางลง</button>
+            </div>
+          </div>
+          <label class="prompt-field">
+            <span class="control-label">สี (ไม่ใส่ = ตามธีมเว็บ)</span>
+            <input type="text" id="prompt-color" placeholder="เช่น สีเขียวกับสีทอง" maxlength="60" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="prompt-grid">
+          <article class="prompt-card">
+            <div class="prompt-card-head">
+              <div>
+                <span class="prompt-tag">ยังไม่มีเว็บ</span>
+                <h3>สร้างเว็บใหม่ให้ทั้งหมด</h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="prompt-new">Copy</button>
+            </div>
+            <div class="prompt-fields">
+              <label class="prompt-field">
+                <span class="control-label">เว็บเกี่ยวกับ</span>
+                <input type="text" id="prompt-topic" placeholder="เช่น ร้านกาแฟชื่อ &quot;บ้านดอย&quot;" maxlength="120"
+                  autocomplete="off">
+              </label>
+              <div class="prompt-field">
+                <span class="control-label">ใช้</span>
+                <div class="pill-row" role="group" aria-label="Framework for new site">
+                  <button type="button" class="pill is-active" data-stack="" aria-pressed="true">HTML</button>
+                  <button type="button" class="pill" data-stack="ใช้ React" aria-pressed="false">React</button>
+                  <button type="button" class="pill" data-stack="ใช้ Next.js" aria-pressed="false">Next.js</button>
+                </div>
+              </div>
+            </div>
+            <pre class="code-pre prompt-pre"><code id="prompt-new"></code></pre>
+          </article>
+
+          <article class="prompt-card">
+            <div class="prompt-card-head">
+              <div>
+                <span class="prompt-tag">มีเว็บอยู่แล้ว</span>
+                <h3>ใส่ฝูง particle ในเว็บเดิม</h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="prompt-existing">Copy</button>
+            </div>
+            <p class="prompt-note">
+              AI จะดูเองว่าเว็บเขียนด้วยอะไร (HTML, React, Next.js, Vue, Svelte, Astro, Angular, PHP, WordPress)
+              แล้วใส่ไว้ส่วนหัวของหน้าแรก
+            </p>
+            <pre class="code-pre prompt-pre"><code id="prompt-existing"></code></pre>
+          </article>
+        </div>
+
+        <div class="prompt-grid prompt-grid-small">
+          <article class="prompt-card">
+            <div class="prompt-card-head">
+              <h3>เอาออก</h3>
+              <button type="button" class="copy-btn" data-copy="prompt-remove">Copy</button>
+            </div>
+            <pre class="code-pre prompt-pre"><code id="prompt-remove">เอา swarm-web ออกจากเว็บนี้ทั้งหมด ลบไฟล์ที่เพิ่มเข้ามาและคืนโค้ดเดิมให้ทำงานได้ปกติ</code></pre>
+          </article>
+
+          <article class="prompt-card">
+            <div class="prompt-card-head">
+              <h3>AI เปิดลิงก์ไม่ได้</h3>
+              <button type="button" class="copy-btn" data-copy="prompt-offline">Copy</button>
+            </div>
+            <p class="prompt-note">
+              ดาวน์โหลด <a class="wipe-link" href="https://raw.githubusercontent.com/bom-sudo/swarm-web/main/AI_INSTALL.md"
+                target="_blank" rel="noopener noreferrer" download>AI_INSTALL.md</a> และ
+              <a class="wipe-link" href="https://cdn.jsdelivr.net/gh/bom-sudo/swarm-web@v1.0.0/dist/swarm-web.js"
+                target="_blank" rel="noopener noreferrer" download>swarm-web.js</a> ไปวางในโฟลเดอร์ก่อน แล้วสั่ง
+            </p>
+            <pre class="code-pre prompt-pre"><code id="prompt-offline">ทำตาม AI_INSTALL.md ในโฟลเดอร์นี้ ไฟล์ swarm-web.js อยู่ในโฟลเดอร์แล้ว ไม่ต้องดาวน์โหลด</code></pre>
+          </article>
+        </div>
+
+        <p class="prompt-more">
+          คำสั่งทั้งหมดอยู่ใน <a class="wipe-link" href="https://github.com/bom-sudo/swarm-web/blob/main/PROMPTS.md"
+            target="_blank" rel="noopener noreferrer">PROMPTS.md</a> บน GitHub
+        </p>
+      </div>
+    </section>
   </main>
 
   <footer class="scene-footer" id="scene-footer" data-state="online">
@@ -204,7 +314,7 @@
           <li class="reveal-item"><a class="wipe-link" href="#playground" data-jump-tab="html">HTML / CDN</a></li>
           <li class="reveal-item"><a class="wipe-link" href="#playground" data-jump-tab="react">React / Next.js</a></li>
           <li class="reveal-item"><a class="wipe-link" href="#playground" data-jump-tab="js">ES Module</a></li>
-          <li class="reveal-item"><a class="wipe-link" href="#playground" data-jump-tab="ai">AI Install Prompt</a></li>
+          <li class="reveal-item"><a class="wipe-link" href="#PROMPTS">AI Prompts</a></li>
         </ul>
       </div>
 
@@ -238,6 +348,7 @@
 
   <script src="/swarm-web.js" defer></script>
   <script src="/app.js" defer></script>
+  <script src="/prompts.js" defer></script>
 </body>
 
 </html>
