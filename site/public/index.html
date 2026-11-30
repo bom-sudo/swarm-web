@@ -1,35 +1,35 @@
 <!doctype html>
 <html lang="th">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>swarm-web — Living Boids for Any Website</title>
-  <meta name="description" content="Zero-dependency Canvas 2D boids particle swarm library (~10 KB) for HTML, React, Vue, Svelte, and vanilla JS.">
+  <meta name="description"
+    content="Zero-dependency Canvas 2D boids particle swarm library (~10 KB) for HTML, React, Vue, Svelte, and vanilla JS.">
   <meta name="theme-color" content="#060913">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/anuphan-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
+
 <body>
   <header class="site-header">
-    <a class="brand-link" href="#top">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span>swarm-web</span>
-      <span class="badge">v1.0.0 · ~10 KB</span>
-    </a>
+    <a class="brand-link" href="/">swarm-web</a>
     <nav class="top-nav" aria-label="Primary navigation">
       <a class="wipe-link" href="#playground">Playground</a>
-      <a class="wipe-link" href="#options">Options</a>
-      <a class="wipe-link" href="#scene-footer">Power Footer</a>
-      <a class="wipe-link" href="https://github.com/bom-sudo/swarm-web" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="wipe-link" href="#presets">Presets</a>
+      <a class="wipe-link" href="#scene-footer">Footer</a>
+      <a class="wipe-link" href="https://github.com/bom-sudo/swarm-web" target="_blank"
+        rel="noopener noreferrer">GitHub</a>
     </nav>
   </header>
 
   <main id="top">
     <swarm-web class="hero-stage" id="hero-swarm" colors="#38bdf8,#818cf8,#f472b6" link-distance="115" speed="1">
       <div class="hero-inner">
-        <p class="eyebrow">Canvas 2D · Zero Dependencies · HTML / React / JS</p>
         <h1 class="hero-title">Living boids for any website.</h1>
         <p class="hero-lead">
           ฝูง particle เคลื่อนไหวแบบ boids พร้อมเส้นเชื่อมและการตอบสนองเมาส์ ไฟล์เดียว ~10 KB
@@ -41,27 +41,32 @@
             <div class="control-group">
               <span class="control-label">Interaction</span>
               <div class="pill-row" role="group" aria-label="Mouse interaction mode">
-                <button type="button" class="pill is-active" data-opt="interaction" data-val="repel" aria-pressed="true">repel</button>
-                <button type="button" class="pill" data-opt="interaction" data-val="attract" aria-pressed="false">attract</button>
-                <button type="button" class="pill" data-opt="interaction" data-val="none" aria-pressed="false">none</button>
+                <button type="button" class="pill is-active" data-opt="interaction" data-val="repel"
+                  aria-pressed="true">repel</button>
+                <button type="button" class="pill" data-opt="interaction" data-val="attract"
+                  aria-pressed="false">attract</button>
+                <button type="button" class="pill" data-opt="interaction" data-val="none"
+                  aria-pressed="false">none</button>
               </div>
             </div>
 
             <div class="control-group">
               <span class="control-label">Shape</span>
               <div class="pill-row" role="group" aria-label="Particle shape">
-                <button type="button" class="pill is-active" data-opt="shape" data-val="dot" aria-pressed="true">dot</button>
-                <button type="button" class="pill" data-opt="shape" data-val="triangle" aria-pressed="false">triangle</button>
+                <button type="button" class="pill is-active" data-opt="shape" data-val="dot"
+                  aria-pressed="true">dot</button>
+                <button type="button" class="pill" data-opt="shape" data-val="triangle"
+                  aria-pressed="false">triangle</button>
               </div>
             </div>
 
             <div class="control-group">
-              <span class="control-label">Theme Palette</span>
-              <div class="pill-row" role="group" aria-label="Color palette preset">
+              <span class="control-label">Presets</span>
+              <div class="pill-row" role="group" aria-label="Preset theme">
                 <button type="button" class="pill is-active" data-preset="sky" aria-pressed="true">Sky Glow</button>
                 <button type="button" class="pill" data-preset="solar" aria-pressed="false">Amber Drift</button>
-                <button type="button" class="pill" data-preset="emerald" aria-pressed="false">Emerald</button>
-                <button type="button" class="pill" data-preset="mono" aria-pressed="false">Mono</button>
+                <button type="button" class="pill" data-preset="emerald" aria-pressed="false">Emerald Mesh</button>
+                <button type="button" class="pill" data-preset="mono" aria-pressed="false">Starlight Mono</button>
               </div>
             </div>
 
@@ -78,9 +83,11 @@
           <div class="snippet-box">
             <div class="snippet-header">
               <div class="tab-row" role="tablist" aria-label="Installation methods">
-                <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="html">HTML / CDN</button>
+                <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="html">HTML /
+                  CDN</button>
                 <button type="button" class="tab" role="tab" aria-selected="false" data-tab="ai">AI Prompt</button>
-                <button type="button" class="tab" role="tab" aria-selected="false" data-tab="react">React / Next.js</button>
+                <button type="button" class="tab" role="tab" aria-selected="false" data-tab="react">React /
+                  Next.js</button>
                 <button type="button" class="tab" role="tab" aria-selected="false" data-tab="js">ES Module</button>
               </div>
               <button type="button" class="copy-btn" id="copy-snippet">Copy code</button>
@@ -90,33 +97,65 @@
         </section>
 
         <div class="hero-actions">
-          <a class="cta-scroll" href="#scene-footer">ดูตัวอย่าง Interactive Power-Button Footer ↓</a>
+          <a class="cta-scroll" href="#presets">ดู Presets ตัวอย่าง ↓</a>
         </div>
       </div>
     </swarm-web>
 
-    <section class="features-section" id="options" aria-label="Key capabilities and options">
-      <div class="features-wrap">
-        <div class="features-intro">
-          <h2>Built for real pages.</h2>
-          <p>ออกแบบให้ใส่ในเว็บจริงได้โดยไม่กินทรัพยากรเครื่อง หยุดทำงานเองเมื่อเลื่อนพ้นหน้าจอหรือสลับแท็บ และเคารพการตั้งค่า Reduce Motion</p>
+    <section class="presets-section" id="presets" aria-label="Swarm presets gallery">
+      <div class="presets-wrap">
+        <div class="presets-intro">
+          <h2>Presets</h2>
+          <p>ลองขยับเมาส์ผ่านแต่ละการ์ด หรือกดปุ่มเพื่อสลับค่าไปใช้งานใน Playground ด้านบนได้ทันที</p>
         </div>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <h3>~10 KB Single File</h3>
-            <p>ไม่มี dependency ภายนอก วาดด้วย Canvas 2D ความเร็วสูง รองรับ HiDPI (`max-dpr`)</p>
+
+        <div class="presets-grid">
+          <article class="preset-card">
+            <swarm-web class="preset-canvas" colors="#38bdf8,#818cf8,#f472b6" link-distance="115" speed="1"
+              background="#070d1c"></swarm-web>
+            <div class="preset-meta">
+              <div class="preset-head">
+                <h3>Sky Glow</h3>
+                <button type="button" class="preset-apply" data-apply-preset="sky">Use preset</button>
+              </div>
+              <code>&lt;swarm-web colors="#38bdf8,#818cf8,#f472b6" link-distance="115"&gt;</code>
+            </div>
           </article>
-          <article class="feature-card">
-            <h3>3 Ways to Drop In</h3>
-            <p>ใช้ได้ทั้งแท็ก <code>&lt;swarm-web&gt;</code>, คลาส <code>new SwarmWeb()</code> และ React wrapper</p>
+
+          <article class="preset-card">
+            <swarm-web class="preset-canvas" colors="#facc15,#fb923c,#f43f5e" shape="triangle" link-distance="0"
+              speed="1.4" background="#110c14"></swarm-web>
+            <div class="preset-meta">
+              <div class="preset-head">
+                <h3>Amber Drift</h3>
+                <button type="button" class="preset-apply" data-apply-preset="solar">Use preset</button>
+              </div>
+              <code>&lt;swarm-web colors="#facc15,#fb923c,#f43f5e" shape="triangle" link-distance="0" speed="1.4"&gt;</code>
+            </div>
           </article>
-          <article class="feature-card">
-            <h3>Smart Lifecycle</h3>
-            <p>ตรวจจับ IntersectionObserver และ visibilitychange หยุดคำนวณทันทีเมื่อมองไม่เห็น</p>
+
+          <article class="preset-card">
+            <swarm-web class="preset-canvas" colors="#34d399,#2dd4bf,#38bdf8" link-color="#34d399" link-distance="140"
+              count="70" interaction="attract" background="#061316"></swarm-web>
+            <div class="preset-meta">
+              <div class="preset-head">
+                <h3>Emerald Mesh</h3>
+                <button type="button" class="preset-apply" data-apply-preset="emerald">Use preset</button>
+              </div>
+              <code>&lt;swarm-web colors="#34d399,#2dd4bf,#38bdf8" link-distance="140" interaction="attract"&gt;</code>
+            </div>
           </article>
-          <article class="feature-card">
-            <h3>One-Line AI Install</h3>
-            <p>มีไฟล์ <code>AI_INSTALL.md</code> ให้ Cursor, Claude Code หรือ Codex ติดตั้งให้เข้ากับธีมเว็บอัตโนมัติ</p>
+
+          <article class="preset-card">
+            <swarm-web class="preset-canvas" colors="#ffffff,#94a3b8" size="1.4" link-opacity="0.2" speed="0.5"
+              link-distance="95" background="#020617"></swarm-web>
+            <div class="preset-meta">
+              <div class="preset-head">
+                <h3>Starlight Mono</h3>
+                <button type="button" class="preset-apply" data-apply-preset="mono">Use preset</button>
+              </div>
+              <code>&lt;swarm-web colors="#ffffff,#94a3b8" size="1.4" link-opacity="0.2" speed="0.5"&gt;</code>
+            </div>
           </article>
         </div>
       </div>
@@ -132,18 +171,13 @@
     <div class="footer-grid">
       <div class="brand-col">
         <div class="reveal-item">
-          <button
-            type="button"
-            class="wordmark-btn"
-            id="power-toggle"
-            aria-pressed="false"
-            aria-label="Toggle swarm-web footer scene online or offline"
-            title="Click to power off / wake swarm"
-          >
+          <button type="button" class="wordmark-btn" id="power-toggle" aria-pressed="false"
+            aria-label="Toggle swarm-web footer scene online or offline" title="Click to power off / wake swarm">
             <span class="power-o-wrap">
               <span class="power-halo" aria-hidden="true"></span>
               <svg class="power-o" viewBox="0 0 50 62" fill="none" aria-hidden="true">
-                <path d="M14.2 22.6 A19 19 0 1 0 35.8 22.6" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" />
+                <path d="M14.2 22.6 A19 19 0 1 0 35.8 22.6" stroke="currentColor" stroke-width="4.6"
+                  stroke-linecap="round" />
                 <path d="M25 6.5 V33" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" />
               </svg>
             </span>
@@ -179,17 +213,24 @@
         <ul class="link-list">
           <li class="reveal-item"><a class="wipe-link" href="#scene-footer" data-crt-preset="sky">Sky Glow</a></li>
           <li class="reveal-item"><a class="wipe-link" href="#scene-footer" data-crt-preset="solar">Amber Drift</a></li>
-          <li class="reveal-item"><a class="wipe-link" href="#scene-footer" data-crt-preset="emerald">Emerald Mesh</a></li>
-          <li class="reveal-item"><a class="wipe-link" href="#scene-footer" data-crt-preset="mono">Starlight Mono</a></li>
+          <li class="reveal-item"><a class="wipe-link" href="#scene-footer" data-crt-preset="emerald">Emerald Mesh</a>
+          </li>
+          <li class="reveal-item"><a class="wipe-link" href="#scene-footer" data-crt-preset="mono">Starlight Mono</a>
+          </li>
         </ul>
       </div>
 
       <div class="link-col">
         <h2 class="col-heading reveal-item">Resources</h2>
         <ul class="link-list">
-          <li class="reveal-item"><a class="wipe-link" href="https://github.com/bom-sudo/swarm-web" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li class="reveal-item"><a class="wipe-link" href="https://cdn.jsdelivr.net/gh/bom-sudo/swarm-web@v1.0.0/dist/swarm-web.js" target="_blank" rel="noopener noreferrer">jsDelivr CDN</a></li>
-          <li class="reveal-item"><a class="wipe-link" href="https://raw.githubusercontent.com/bom-sudo/swarm-web/main/AI_INSTALL.md" target="_blank" rel="noopener noreferrer">AI_INSTALL.md</a></li>
+          <li class="reveal-item"><a class="wipe-link" href="https://github.com/bom-sudo/swarm-web" target="_blank"
+              rel="noopener noreferrer">GitHub</a></li>
+          <li class="reveal-item"><a class="wipe-link"
+              href="https://cdn.jsdelivr.net/gh/bom-sudo/swarm-web@v1.0.0/dist/swarm-web.js" target="_blank"
+              rel="noopener noreferrer">jsDelivr CDN</a></li>
+          <li class="reveal-item"><a class="wipe-link"
+              href="https://raw.githubusercontent.com/bom-sudo/swarm-web/main/AI_INSTALL.md" target="_blank"
+              rel="noopener noreferrer">AI_INSTALL.md</a></li>
         </ul>
       </div>
     </div>
@@ -198,4 +239,5 @@
   <script src="/swarm-web.js" defer></script>
   <script src="/app.js" defer></script>
 </body>
+
 </html>

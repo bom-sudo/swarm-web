@@ -11,22 +11,42 @@
   const PRESETS = {
     sky: {
       colors: ['#38bdf8', '#818cf8', '#f472b6'],
+      shape: 'dot',
+      interaction: 'repel',
+      links: true,
+      speed: 1,
+      size: 2,
       label: 'Sky Glow',
       thai: 'สีฟ้าอมม่วง',
     },
     solar: {
       colors: ['#facc15', '#fb923c', '#f43f5e'],
+      shape: 'triangle',
+      interaction: 'repel',
+      links: false,
+      speed: 1.5,
+      size: 2,
       label: 'Amber Drift',
       thai: 'สีทองส้ม',
     },
     emerald: {
       colors: ['#34d399', '#2dd4bf', '#38bdf8'],
-      label: 'Emerald',
+      shape: 'dot',
+      interaction: 'attract',
+      links: true,
+      speed: 1,
+      size: 2,
+      label: 'Emerald Mesh',
       thai: 'สีเขียวมรกต',
     },
     mono: {
-      colors: ['#f8fafc', '#94a3b8'],
-      label: 'Mono',
+      colors: ['#ffffff', '#94a3b8'],
+      shape: 'dot',
+      interaction: 'repel',
+      links: true,
+      speed: 0.5,
+      size: 1.4,
+      label: 'Starlight Mono',
       thai: 'สีขาวคลีน',
     },
   };
@@ -161,15 +181,47 @@
     });
   });
 
+  function applyPresetEverywhere(presetKey) {
+    const p = PRESETS[presetKey];
+    if (!p) return;
+    state.preset = presetKey;
+    state.shape = p.shape;
+    state.interaction = p.interaction;
+    state.links = p.links;
+    state.speed = p.speed;
+
+    setActiveButton('[data-preset]', (b) => b.getAttribute('data-preset') === presetKey);
+    setActiveButton('[data-opt="shape"]', (b) => b.getAttribute('data-val') === state.shape);
+    setActiveButton('[data-opt="interaction"]', (b) => b.getAttribute('data-val') === state.interaction);
+    if (toggleLinksBtn) {
+      toggleLinksBtn.textContent = state.links ? 'Links: On' : 'Links: Off';
+      toggleLinksBtn.classList.toggle('is-active', state.links);
+      toggleLinksBtn.setAttribute('aria-pressed', String(state.links));
+    }
+    if (cycleSpeedBtn) {
+      cycleSpeedBtn.textContent = 'Speed: ' + state.speed + 'x';
+    }
+
+    syncHeroSwarm();
+    renderSnippet();
+    applyFooterCrtPreset(presetKey);
+  }
+
   document.querySelectorAll('[data-preset]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const preset = btn.getAttribute('data-preset');
       if (!preset || !PRESETS[preset]) return;
-      state.preset = preset;
-      setActiveButton('[data-preset]', (b) => b.getAttribute('data-preset') === preset);
-      syncHeroSwarm();
-      renderSnippet();
-      applyFooterCrtPreset(preset);
+      applyPresetEverywhere(preset);
+    });
+  });
+
+  document.querySelectorAll('[data-apply-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const preset = btn.getAttribute('data-apply-preset');
+      if (!preset || !PRESETS[preset]) return;
+      applyPresetEverywhere(preset);
+      const pg = document.getElementById('playground');
+      if (pg) pg.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'center' });
     });
   });
 
@@ -254,11 +306,7 @@
       e.preventDefault();
       const preset = link.getAttribute('data-crt-preset');
       if (!preset || !PRESETS[preset]) return;
-      state.preset = preset;
-      setActiveButton('[data-preset]', (b) => b.getAttribute('data-preset') === preset);
-      syncHeroSwarm();
-      renderSnippet();
-      applyFooterCrtPreset(preset);
+      applyPresetEverywhere(preset);
     });
   });
 
@@ -333,6 +381,11 @@
     crtSwarm.setOptions({
       colors: p.colors,
       linkColor: p.colors[0],
+      shape: p.shape,
+      linkDistance: p.links ? 66 : 0,
+      speed: p.speed,
+      interaction: p.interaction,
+      size: p.size,
     });
     renderMainScene(0);
   }
