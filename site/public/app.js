@@ -191,6 +191,11 @@
     state.speed = p.speed;
 
     setActiveButton('[data-preset]', (b) => b.getAttribute('data-preset') === presetKey);
+    setActiveButton('[data-crt-preset]', (b) => b.getAttribute('data-crt-preset') === presetKey);
+    setActiveButton('[data-apply-preset]', (b) => b.getAttribute('data-apply-preset') === presetKey);
+    document.querySelectorAll('[data-apply-preset]').forEach((b) => {
+      b.textContent = b.getAttribute('data-apply-preset') === presetKey ? 'Active' : 'Use preset';
+    });
     setActiveButton('[data-opt="shape"]', (b) => b.getAttribute('data-val') === state.shape);
     setActiveButton('[data-opt="interaction"]', (b) => b.getAttribute('data-val') === state.interaction);
     if (toggleLinksBtn) {
@@ -307,10 +312,27 @@
       const preset = link.getAttribute('data-crt-preset');
       if (!preset || !PRESETS[preset]) return;
       applyPresetEverywhere(preset);
+      if (scene.mode === 'offline-idle') {
+        scene.mode = 'switch-on';
+        scene.phaseTime = 0.52;
+        scene.nightMix = 0;
+        scene.crtCollapse = 0;
+        scene.crtPower = 0;
+        scene.dotLaunchTriggered = false;
+        if (powerBtn) powerBtn.setAttribute('aria-pressed', 'false');
+        if (footer) footer.setAttribute('data-state', 'online');
+      }
+      updateStatusText(scene.mode === 'offline-idle' ? 'offline-idle' : 'online-idle');
     });
   });
 
+  // Initialize default preset state across Playground, Presets cards, Footer links, and CRT
   renderSnippet();
+  setActiveButton('[data-crt-preset]', (b) => b.getAttribute('data-crt-preset') === state.preset);
+  setActiveButton('[data-apply-preset]', (b) => b.getAttribute('data-apply-preset') === state.preset);
+  document.querySelectorAll('[data-apply-preset]').forEach((b) => {
+    b.textContent = b.getAttribute('data-apply-preset') === state.preset ? 'Active' : 'Use preset';
+  });
 
   /* ========================================================================
    * 2. CINEMATIC "SWARM-WEB" POWER-BUTTON FOOTER
@@ -510,8 +532,26 @@
     };
   }
 
-  function frameToViewport(fx, fy, canvasW, canvasH, canvasRect) {
+  function getComputerTransform(canvasW, canvasH) {
     const tf = getCoverTransform(canvasW, canvasH);
+    if (window.innerWidth <= 760) return tf;
+    // Keep vintage computer cleanly below the top editorial text columns at all aspect ratios
+    const maxCompTop = canvasH * 0.44;
+    const maxScaleForHeight = (canvasH - maxCompTop) / (LOGICAL_H - 460);
+    const compScale = Math.min(tf.scale, maxScaleForHeight);
+    const drawW = LOGICAL_W * compScale;
+    const drawH = LOGICAL_H * compScale;
+    return {
+      scale: compScale,
+      drawW,
+      drawH,
+      offsetX: (canvasW - drawW) / 2,
+      offsetY: canvasH - drawH,
+    };
+  }
+
+  function frameToViewport(fx, fy, canvasW, canvasH, canvasRect, useComputerTf = false) {
+    const tf = useComputerTf ? getComputerTransform(canvasW, canvasH) : getCoverTransform(canvasW, canvasH);
     const footerRect = footer.getBoundingClientRect();
     const localX = tf.offsetX + fx * tf.scale;
     const localY = tf.offsetY + fy * tf.scale;
@@ -789,6 +829,13 @@
     ctx.closePath();
     ctx.fill();
 
+    // 3. Vintage generic beige all-in-one computer (independently height-fitted so it never overlaps links)
+    ctx.restore();
+    const ctf = getComputerTransform(rect.width, rect.height);
+    ctx.save();
+    ctx.translate(ctf.offsetX, ctf.offsetY);
+    ctx.scale(ctf.scale, ctf.scale);
+
     // Subtle horizon glow behind the computer
     if (scene.crtPower > 0.05 && scene.crtCollapse < 0.8) {
       const aura = ctx.createRadialGradient(945, 620, 30, 945, 620, 320);
@@ -801,12 +848,16 @@
       ctx.fill();
     }
 
-    // 3. Vintage generic beige all-in-one computer
     let staticAmount = 0;
     if (scene.mode === 'switch-on' && scene.phaseTime >= 0.62 && scene.phaseTime < 1.15) {
       staticAmount = 1 - (scene.phaseTime - 0.62) / 0.53;
     }
     drawVintageComputer(ctx, scene.nightMix, scene.crtPower, scene.crtCollapse, staticAmount);
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(tf.offsetX, tf.offsetY);
+    ctx.scale(tf.scale, tf.scale);
 
     // 4. Drifting dandelion seeds
     SEEDS.forEach((seed) => {
@@ -892,8 +943,8 @@
 
     // 2. CRT scanline sweep while online idle (clipped to mapped CRT rectangle)
     if (scene.mode === 'online-idle' && !prefersReduced) {
-      const tl = frameToViewport(SCREEN_RECT.x1, SCREEN_RECT.y1, sRect.width, sRect.height, sRect);
-      const br = frameToViewport(SCREEN_RECT.x2, SCREEN_RECT.y2, sRect.width, sRect.height, sRect);
+      const tl = frameToViewport(SCREEN_RECT.x1, SCREEN_RECT.y1, sRect.width, sRect.height, sRect, true);
+      const br = frameToViewport(SCREEN_RECT.x2, SCREEN_RECT.y2, sRect.width, sRect.height, sRect, true);
       const boxW = br.x - tl.x;
       const boxH = br.y - tl.y;
 
@@ -958,7 +1009,7 @@
     const sRect = sceneCanvas.getBoundingClientRect();
     const oRect = powerOEl.getBoundingClientRect();
 
-    const start = frameToViewport(SCREEN_CENTER.x, SCREEN_CENTER.y, sRect.width, sRect.height, sRect);
+    const start = frameToViewport(SCREEN_CENTER.x, SCREEN_CENTER.y, sRect.width, sRect.height, sRect, true);
     const endX = oRect.left + oRect.width / 2 - fRect.left;
     const endY = oRect.top + oRect.height / 2 - fRect.top;
 
@@ -981,12 +1032,14 @@
 
   function updateStatusText(mode) {
     if (!sceneStatus) return;
+    const presetLabel = PRESETS[state.preset] ? PRESETS[state.preset].label : '';
     if (mode === 'offline-idle') {
       sceneStatus.textContent = 'OFFLINE · กดปุ่ม Power ด้านบนเพื่อปลุกระบบกลับมา Online';
     } else if (mode === 'powering-off') {
       sceneStatus.textContent = 'POWERING OFF · กำลังพักระบบและดึงแสงกลับเข้าปุ่ม Power...';
     } else {
-      sceneStatus.textContent = 'ONLINE · กดปุ่ม Power ด้านบนเพื่อพักระบบ (Offline Mode)';
+      sceneStatus.textContent =
+        'ONLINE · Preset: ' + presetLabel + ' · กดปุ่ม Power ด้านบนเพื่อพักระบบ';
     }
   }
 
@@ -1076,7 +1129,7 @@
     footer.addEventListener('pointermove', (e) => {
       if (scene.mode !== 'online-idle') return;
       const sRect = sceneCanvas.getBoundingClientRect();
-      const tf = getCoverTransform(sRect.width, sRect.height);
+      const tf = getComputerTransform(sRect.width, sRect.height);
       const fx = (e.clientX - sRect.left - tf.offsetX) / tf.scale;
       const fy = (e.clientY - sRect.top - tf.offsetY) / tf.scale;
       if (

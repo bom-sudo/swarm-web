@@ -25,10 +25,8 @@ function applySecurityHeaders(response, pathname) {
 
   if (pathname.startsWith('/fonts/')) {
     headers.set('Cache-Control', 'public, max-age=31536000, immutable');
-  } else if (pathname.endsWith('.js') || pathname.endsWith('.css')) {
-    headers.set('Cache-Control', 'public, max-age=300');
   } else {
-    headers.set('Cache-Control', 'public, max-age=60');
+    headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
   }
 
   return new Response(response.body, {

@@ -472,12 +472,10 @@ swarm-web.preset-canvas {
   left: 0;
   right: 0;
   height: 38%;
-  background: linear-gradient(
-    180deg,
-    rgba(4, 10, 24, 0.72) 0%,
-    rgba(4, 10, 24, 0.36) 55%,
-    rgba(4, 10, 24, 0) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(4, 10, 24, 0.72) 0%,
+      rgba(4, 10, 24, 0.36) 55%,
+      rgba(4, 10, 24, 0) 100%);
   pointer-events: none;
   z-index: 2;
 }
@@ -628,9 +626,20 @@ swarm-web.preset-canvas {
 }
 
 .wipe-link:hover::after,
-.wipe-link:focus-visible::after {
+.wipe-link:focus-visible::after,
+.wipe-link.is-active::after {
   transform: scaleX(1);
   transform-origin: left center;
+}
+
+.link-list a.is-active {
+  color: var(--accent);
+}
+
+.preset-apply.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.14);
 }
 
 /* Staggered entrance animation */
