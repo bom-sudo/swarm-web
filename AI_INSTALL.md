@@ -1,8 +1,9 @@
-# AI_INSTALL.md — add swarm-web to this website
+# AI_INSTALL.md — add swarm-web to a website (or build a new one with it)
 
 > **You are an AI coding agent.** A human pointed you at this file because they want the
 > **swarm-web** animated background (a flocking swarm of particles with connecting lines,
-> reacting to the mouse) added to the website in the current project.
+> reacting to the mouse) added to the website in the current project — or, if there is no
+> website yet, a new site built around it (Recipe N).
 > Follow the steps below **in order**. Do not ask the human questions that this file already answers.
 > Only ask if a decision in step 1 is truly ambiguous (e.g. several unrelated sites in one repo).
 > The human may add short plain-language wishes (any language, often Thai) such as "เป็นพื้นหลังเต็มหน้า"
@@ -37,6 +38,7 @@ Look at the project files and pick **exactly one** recipe:
 | `package.json` with `react` / `next` (and the page you edit is `.jsx`/`.tsx`) | **B — React / Next.js** |
 | `package.json` with `vue`, `svelte`, `astro`, `@angular/core`, `solid-js`, `lit` | **C — Other frameworks (Web Component)** |
 | Only `.html` files, or a server-rendered template (PHP, Django/Jinja, Rails ERB, Laravel Blade, Hugo, Jekyll, WordPress theme) | **A — Plain HTML / templates** |
+| An empty folder, no website files, or the human asks for a **new** website / landing page | **N — New project from scratch** (then come back to section 5) |
 
 ---
 
@@ -58,6 +60,41 @@ Alternative for npm projects: `npm install github:bom-sudo/swarm-web#v1.0.0` the
 `import { SwarmWeb } from 'swarm-web'` (the package ships `dist/`).
 
 ---
+
+## Recipe N — New project from scratch
+
+The human has no site yet and wants one built around swarm-web. Build a **complete, polished, working**
+one-page site, not a stub. Don't ask for content; write it yourself from whatever the human described
+(topic, business, name). If they described nothing, make a landing page for "My Project".
+
+1. **Stack.** Default: plain static site, no build step:
+   ```
+   <project>/
+   ├── index.html
+   ├── styles.css
+   ├── main.js            (only if needed)
+   └── vendor/swarm-web.js   ← downloaded from section 2, byte-for-byte
+   ```
+   If the human asked for React / Next.js / Vue / etc., scaffold it with the official tool
+   (e.g. `npm create vite@latest <name> -- --template react`, `npx create-next-app@latest <name>`),
+   then follow Recipe B or C instead of the static layout.
+2. **Page layout** (adapt section names to the topic):
+   - sticky header: name/logo + 3–4 anchor links;
+   - **hero inside `<swarm-web>`**: big headline, one-line subheading, primary + secondary button, `min-height: 90vh`;
+   - 3 feature/service cards; an "about" or "how it works" section; a call-to-action band; footer.
+3. **Look and feel:**
+   - dark theme by default (background around `#060913`–`#0b1020`, light text) — the swarm looks best on dark;
+     use the human's colors/brand if given, and pass the same colors to `colors`;
+   - if the content is Thai, load a Thai web font (e.g. Google Fonts `Anuphan` or `Noto Sans Thai`) and set `lang="th"`;
+   - responsive down to 360 px wide, no horizontal scroll; visible keyboard focus styles; semantic HTML
+     (`header`, `main`, `section`, `footer`), alt text, meta description and `<title>`.
+4. **swarm-web:** `<script src="vendor/swarm-web.js" defer></script>` before `</body>`; hero is
+   `<swarm-web class="hero" colors="...">…</swarm-web>`. Apply any wishes the human gave (section 3).
+   Optionally a second, calmer swarm (`speed="0.5" opacity="0.5" link-distance="0"`) in the CTA band.
+5. **Run it:** `npx --yes serve .` (or the framework's `npm run dev`) and give the human the local URL.
+   Add a short `README.md` saying how to run it and how to change the swarm's colors.
+6. If the human also asked to put it online, suggest a static host (Cloudflare Pages, Netlify, GitHub Pages,
+   Vercel) and do it only with their go-ahead.
 
 ## Recipe A — Plain HTML / server templates
 

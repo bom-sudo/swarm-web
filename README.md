@@ -145,11 +145,23 @@ import { SwarmWeb } from 'swarm-web';
 
 หากคุณใช้งานเครื่องมือ AI เช่น Cursor, Claude Code, GitHub Copilot หรือ Codex สามารถคัดลอกข้อความด้านล่างนี้ไปสั่ง AI ได้ทันที:
 
+**ยังไม่มีเว็บ** (เปิดโฟลเดอร์ว่าง แล้วให้ AI สร้างเว็บใหม่ให้ทั้งหมด):
+
+```text
+สร้างเว็บใหม่ในโฟลเดอร์นี้โดยใช้ swarm-web จาก https://github.com/bom-sudo/swarm-web
+ทำตามขั้นตอนใน https://raw.githubusercontent.com/bom-sudo/swarm-web/main/AI_INSTALL.md (Recipe N)
+เว็บเกี่ยวกับ: [ใส่เรื่องของเว็บ เช่น ร้านกาแฟ / พอร์ตโฟลิโอ / แนะนำบริษัท]
+เสร็จแล้วรันให้ดูเลย
+```
+
+**มีเว็บอยู่แล้ว**:
+
 ```text
 ใส่ swarm-web ในเว็บนี้ ทำตาม https://raw.githubusercontent.com/bom-sudo/swarm-web/main/AI_INSTALL.md
 ```
 
 AI จะอ่านข้อกำหนดจาก [AI_INSTALL.md](AI_INSTALL.md) และดำเนินการเลือกตำแหน่ง วางไฟล์ และปรับสีให้เข้ากับธีมของเว็บไซต์โดยอัตโนมัติ
+คำสั่งปรับแต่งเพิ่มเติม (สี, รูปทรง, ความเร็ว, เอาออก) ดูได้ที่ [PROMPTS.md](PROMPTS.md)
 
 ---
 
